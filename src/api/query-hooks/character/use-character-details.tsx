@@ -1,6 +1,5 @@
 import { useQuery } from "react-query"
-import { getHarryPotterCharacter } from "../../fetch/character/get-harry-potter-character"
-import { useParams, useSearchParams } from "react-router"
+import { useParams } from "react-router"
 import type { HarryPotterCharacter } from "../../../interfaces/character"
 import type { QueryResponse } from "../../../interfaces/react-query-responses"
 import { getHarryPotterCharacterDetails } from "../../fetch/character/get-harry-potter-character-details"
@@ -10,7 +9,7 @@ export const useCharacterDetails = (): QueryResponse<HarryPotterCharacter> => {
 
     const characterId = params.characterId
 
-    const {data, isLoading, isError} = useQuery({
+    const {data, isFetching, isError} = useQuery({
         queryFn: () => getHarryPotterCharacterDetails(characterId),
         queryKey: ['character_details', characterId]
     })
@@ -18,7 +17,7 @@ export const useCharacterDetails = (): QueryResponse<HarryPotterCharacter> => {
 
     return {
         data: data?.data ?? null,
-        isLoading,
+        isLoading: isFetching,
         isError
     }
 }

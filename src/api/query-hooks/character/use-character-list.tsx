@@ -9,10 +9,10 @@ export const useCharacterList = (): QueryResponse<HarryPotterCharacter[]> => {
     const params = {
         search: searchParams.get('search'),
         page: Number(searchParams.get('page') ?? 1),
-        size: Number(searchParams.get('page-size') ?? 10)
+        size: Number(searchParams.get('page-size') ?? 7)
     }
 
-    const {data, isLoading, isError} = useQuery({
+    const {data, isFetching, isError} = useQuery({
         queryFn: () => getHarryPotterCharacter(params),
         queryKey: ['character_list', params.page, params.size, params.search]
     })
@@ -27,7 +27,7 @@ export const useCharacterList = (): QueryResponse<HarryPotterCharacter[]> => {
             prevPage: data?.meta.pagination.prev,
             dataLength: data?.meta.pagination.records
         },
-        isLoading,
+        isLoading: isFetching,
         isError
     }
 }

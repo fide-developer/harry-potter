@@ -7,6 +7,8 @@ const CharacterDetailsPage: FC = () => {
     const {data, isLoading, isError} = useCharacterDetails()
     
     if (isError) return <div>Error Loading Page</div>
+    if (isLoading) return <div>Loading ...</div>
+    
     return (
         <div>
             <CharacterInformationsCard data={data} />

@@ -2,11 +2,12 @@ import type { FC } from "react";
 import { useCharacterList } from "../../api/query-hooks/character/use-character-list";
 import CharacterCard from "./components/CharacterCards";
 import { useSearch } from "../../hooks/use-search";
+import Pagination from "../../components/pagination";
 
 
 
 export const CharacterPage: FC = () => {
-    const {data, isLoading, isError} = useCharacterList()
+    const {data, isLoading, isError, pagination} = useCharacterList()
     const {searchValue, updateSearchValue} = useSearch()
     
     if (isError) return <div>Error Loading Page</div>
@@ -14,19 +15,25 @@ export const CharacterPage: FC = () => {
         <section>
             <h1>Harry Potter Characters Directory</h1>
             {/* filters here, assuming for now only support search by name */}
-            <input type="text" placeholder="search" value={searchValue} onChange={(event) => updateSearchValue(event.target.value)} />
+            <input type="text" role="search" placeholder="search" value={searchValue} onChange={(event) => updateSearchValue(event.target.value)} name="search-directory"/>
 
-            <ul>
-                {!isLoading && data && data.map((character) => {
-                    return (
-                        <li key={character.id}>
-                           <CharacterCard data={character} />
-                        </li>
-                    )
-                })}
-            </ul>
+            {!isLoading && (
+                <ul>
+                    {data && data.map((character) => {
+                        return (
+                            <li key={character.id}>
+                            <CharacterCard data={character} />
+                            </li>
+                        )
+                    })}
+                    {!data && <li>No Data Found</li>}
+                </ul>
+            )}
+
+            {/* need to replace with proper skeleton loader later on, I use this just for simplicity */}
+            {isLoading && <div>Loading ...</div>}
             {/* Pagination here */}
-
+            <Pagination {...pagination} />
         </section>
     )
 }

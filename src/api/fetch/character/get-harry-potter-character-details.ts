@@ -9,7 +9,7 @@ export const getHarryPotterCharacterDetails = async (id: string): Promise<ApiRes
         const data: ApiResponses<HarryPotterCharacter> = await characterList.json()
 
         return data
-    } catch (error) {
-        throw error
+    } catch (_error) {
+        throw new Error('ERR: Failed to get characters details data')
     }
 }

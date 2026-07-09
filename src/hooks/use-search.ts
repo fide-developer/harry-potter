@@ -12,13 +12,13 @@ export const useSearch = () => {
         setSearchValue(searchValue)
         // to defer the searchparams update -- change it to debounce
         debounce(() => {
-            const newSearchParams = new URLSearchParams(searchParams)
+            const newSearchParams = new URLSearchParams()
             if (searchValue) newSearchParams.set('search', searchValue)
             else newSearchParams.delete('search')
 
             setSearchParams(newSearchParams)
         })
-    }, [setSearchParams])
+    }, [setSearchParams, debounce])
     
     return {
         searchValue, updateSearchValue

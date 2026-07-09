@@ -26,7 +26,7 @@ export const getHarryPotterCharacter = async (filters: CharacterFilters): Promis
         const data: ApiResponses<HarryPotterCharacter[]> = await characterList.json()
 
         return data
-    } catch (error) {
-        throw error
+    } catch (_error) {
+        throw new Error('ERR: Failed to get character list data')
     }
 }

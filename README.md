@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# NOTES
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Rename the .env.example to .env (It contains the API to the public Harry potter API)
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+# How to run
 
-## React Compiler
+- yarn install
+- yarn dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Run unit test and playwright
 
-## Expanding the Oxlint configuration
+All unit test was utilizing vitest with react-testing-library (jsdom) while E2E testing using playwright. Apologize for the Playwright, I'm just learn to use it today, so it's kinda messy.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- yarn test
+- cd ./playwright && yarn playwright test
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+# Folder structure
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The component that spesific to the Pages or Feature are grouped together so It easier to maintain later on. The unit test also grouped. Here's the structure
+
+src/
+-- __mocks__ : store all mocks utilities
+-- api : Grouping all API integration
+  -- fetch : the normal fetch function per API
+  -- query-hooks : the ready to use custom hooks to fetch data
+-- assets : image, icon, etc.. (if any, I don't have one)
+-- components : All shared components
+-- hooks : custom hooks than can be shared
+-- interface : shared interface, api contracts, and response structure
+-- layout : page layout
+-- pages : all pages (character list and character details)
+
+
+Feels free to ask me if you have any question. Thank you and have a great day!
